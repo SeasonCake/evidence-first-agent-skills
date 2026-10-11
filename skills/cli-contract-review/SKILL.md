@@ -9,10 +9,16 @@ Review the command surface, not the product implementation.
 
 ## Criteria
 
+Select criteria by the command's behavior and the requested review. A small read-only
+command needs clear inputs, output and failure behavior. Apply mutation/retry rules to
+writes, process/health rules to managed jobs, and release identity/rollback rules to
+packaging or external operations. Mark unrelated criteria as not applicable, not gaps.
+
 - Inputs are non-interactive; missing values fail quickly with a copyable example and no
   partial side effect.
-- Help is layered and reports shell/interpreter, source identity, input fingerprints,
-  environment assumptions, output paths, and stage authority.
+- Help gives a concise invocation and necessary environment/output assumptions. Put
+  detailed shell, source/input identity and stage requirements in diagnostics or task
+  documentation when reproducibility or a release workflow needs them.
 - Preflight is side-effect free. Destructive or external actions have an exact preview,
   dry-run, bounded confirmation, safe retry, and rollback path.
 - Repeating success is idempotent or reports `already complete`.
@@ -43,5 +49,5 @@ verification, and stage risk. End each gap with `adopt as SOP`, `implement in CL
 If the user selected a concrete reversible endpoint, flag needless re-authorization
 between its normal local steps while preserving unselected external or destructive stages.
 
-For a setup-failure versus product-failure contract, read
+When setup-failure versus product-failure behavior needs a concrete example, read
 [the synthetic example](references/synthetic-example.md).

@@ -19,6 +19,7 @@ INVOCATION_POLICIES = {
     "intent-checkpoint": True,
     "browser-workflow": True,
     "grok-bridge": True,
+    "result-explainer": True,
 }
 SKILLS = tuple(INVOCATION_POLICIES)
 REQUIRED_PUBLIC_FILES = (
@@ -40,6 +41,8 @@ BANNED = (
     "bidking_lab",
     "c:\\users\\",
     "c:/users/",
+    "c:/xiangmuyunxing/",
+    "c:\\xiangmuyunxing\\",
     "c:\\tmp\\",
     "hero_ref",
     "activation_core",
@@ -113,15 +116,15 @@ def validate_skill(name: str) -> list[str]:
     attribution_text = attribution.read_text(encoding="utf-8")
     if "Project origin:" not in attribution_text:
         errors.append(f"project origin missing for {name}")
-    if "bidking-inference" not in attribution_text:
+    if name != "result-explainer" and "bidking-inference" not in attribution_text:
         errors.append(f"public companion link missing for {name}")
-    reference_texts = [
-        path.read_text(encoding="utf-8")
-        for path in sorted((root / "references").glob("*.md"))
-    ]
-    script_texts = [path.read_text(encoding="utf-8") for path in sorted((root / "scripts").glob("*"))
-                    if path.is_file() and path.suffix in {".py", ".js", ".ts"}]
-    combined = "\n".join((text, yaml, attribution_text, *reference_texts, *script_texts)).casefold()
+    try:
+        # The bounded inventory also covers nested .mjs/.cjs/CSS and notices.
+        texts = [path.read_text(encoding="utf-8-sig") for path in integration_files(root)]
+    except (OSError, ValueError) as error:
+        errors.append(f"skill inventory error for {name}: {error}")
+        texts = []
+    combined = "\n".join((text, yaml, attribution_text, *texts)).casefold()
     for fragment in BANNED:
         if fragment.casefold() in combined:
             errors.append(f"private fragment {fragment!r} in {name}")
@@ -147,6 +150,7 @@ def main() -> int:
         errors.append(f"unexpected skill set: {observed}")
     for name in SKILLS:
         errors.extend(validate_skill(name))
+    errors.extend(renderer_errors(ROOT / "skills" / "result-explainer"))
     errors.extend(integration_errors(ROOT / "integrations" / "grok-codex-bridge"))
     cases_document = json.loads(
         (ROOT / "examples" / "synthetic_cases.json").read_text(encoding="utf-8")
@@ -171,6 +175,19 @@ def main() -> int:
         raise SystemExit("\n".join(errors))
     print(json.dumps({"result": "PASS", "skills": len(SKILLS), "errors": 0}))
     return 0
+
+
+def renderer_errors(root: Path) -> list[str]:
+    errors = []
+    vendor = root / "scripts" / "vendor"
+    for name in ("LICENSE", "LICENSE.dagre", "LICENSE.graphlib", "LICENSE.marked", "UPSTREAM.md"):
+        if not (vendor / name).is_file():
+            errors.append(f"missing renderer notice: {name}")
+    bundle = vendor / "am.mjs"
+    expected = "8a52581ca87beeffa19fd5bdb1d8da3cee75ae9ef41e7d7277471c305fd4fa92"
+    if not bundle.is_file() or hashlib.sha256(bundle.read_bytes()).hexdigest() != expected:
+        errors.append("renderer bundle differs from its reviewed upstream identity")
+    return errors
 
 
 def integration_files(root: Path) -> list[Path]:

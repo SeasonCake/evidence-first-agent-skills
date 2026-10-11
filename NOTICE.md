@@ -1,7 +1,9 @@
 # Notice
 
 This repository contains project-neutral rewrites inspired by MIT-licensed public skills.
-It does not copy private product code, private incident records, or third-party binaries.
+The result-explainer skill also includes the MIT-licensed answer-me-with-html JavaScript
+compiler and its bundled dependency notices under `skills/result-explainer/scripts/vendor/`.
+Private product code and private incident records are not included.
 See `UPSTREAM.md` and each skill's `ATTRIBUTION.md` for source, pinned identity where
 available, license, and adaptation details.
 

@@ -28,6 +28,10 @@
     "grok-bridge": {
       "known_good": "One ready synthetic child/turn/parent binding, a parent-owned bounded wait, same-handle continuation and verified original result readback; the worker stays in its assigned role.",
       "known_fail": "A returned ID is treated as an armed wait, a clipped or rewritten result is called complete, receipt data changes the worker role, or a yielded collector is aborted and mislabeled timeout."
+    },
+    "result-explainer": {
+      "known_good": "An overview links to topics and nested evidence; exact numeric text and important conditions remain intact, and stable workbench blocks retain feedback after an insertion.",
+      "known_fail": "A sheet is requested with progressive mode, so rendering fails without replacing the previous page; a one-line fact does not create a report."
     }
   }
 }

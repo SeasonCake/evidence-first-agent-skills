@@ -19,6 +19,28 @@ SPEC.loader.exec_module(VERIFIER)
 
 
 class VerifyTest(unittest.TestCase):
+    def test_nested_renderer_source_is_checked(self):
+        target = ROOT / "skills/result-explainer/scripts/explore/explore.js"
+        original = Path.read_text
+        def substitute(path, *args, **kwargs):
+            if path == target:
+                return "Synthetic negative control: " + VERIFIER.BANNED[0]
+            return original(path, *args, **kwargs)
+        self.assertEqual(VERIFIER.validate_skill("result-explainer"), [])
+        with patch.object(Path, "read_text", substitute):
+            self.assertTrue(any("private fragment" in e for e in VERIFIER.validate_skill("result-explainer")))
+
+    def test_renderer_identity_is_checked(self):
+        target = ROOT / "skills/result-explainer/scripts/vendor/am.mjs"
+        original = Path.read_bytes
+        def substitute(path):
+            if path == target:
+                return b"unreviewed synthetic bundle"
+            return original(path)
+        self.assertEqual(VERIFIER.renderer_errors(target.parents[2]), [])
+        with patch.object(Path, "read_bytes", substitute):
+            self.assertIn("renderer bundle differs from its reviewed upstream identity",VERIFIER.renderer_errors(target.parents[2]))
+
     def test_integration_manifest_and_private_content_controls(self):
         with tempfile.TemporaryDirectory() as directory:
             root = Path(directory);sample = root/'example.py';sample.write_text('print("synthetic")\n',encoding='utf-8')

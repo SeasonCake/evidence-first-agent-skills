@@ -20,6 +20,19 @@ jobs:
       - run: python -m unittest discover -s tests -v
       - run: node --test tests/browser-transaction.test.js
 
+  result-explainer:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - name: Check the runner's Node.js requirement
+        run: node -e "if (Number(process.versions.node.split('.')[0]) < 20) process.exit(1)"
+      - name: Verify local rendering, workbench identities and linked evidence
+        run: node --test tests/result-explainer/*.test.cjs
+
   grok-integration:
     runs-on: ubuntu-latest
     strategy:

@@ -14,6 +14,12 @@ confirmation requirements, or tool-specific skill. Read those instructions befor
 
 - Prefer an already available purpose-built connector for the requested operation when
   it preserves the selected account/session and outcome. An explicit browser choice wins.
+- When reconnecting, confirm the selected browser and profile from current inventory
+  or the returned binding; inspect inventory when the binding is ambiguous or stale.
+  Extension registration, tab ownership and native-window selection are separate facts.
+  A listed URL does not grant control of a tab owned by another chat. Coordinate with
+  that owner or use its saved receipt rather than starting a second controller. Preserve
+  the selected browser binding when recovering only a stale tab.
 - For an unfamiliar or authenticated external site, reuse the authorized built-in session
   when available. Observe the actual page before choosing selectors or grouping actions.
 - For a user's own web project or a proven repeated flow, a permitted, already installed
@@ -22,6 +28,14 @@ confirmation requirements, or tool-specific skill. Read those instructions befor
   to optimize one task. If the current provider requires CUA, keep browser control in CUA.
 - Read local files, task status and artifacts through their own tools. Do not automate
   Codex's interface to retrieve them or to submit feedback.
+- When a page advertises a matching site tool, or the task needs page assets or file
+  transfer, read [native browser capabilities](references/native-browser-capabilities.md).
+  Use only the current provider's advertised interface and preserve the chosen session.
+- Use the selected provider's semantic controls when available. Short flows can use
+  current accessibility indexes; repeated forms may benefit from supported role/label
+  locators grounded in the live page. Do not add an external automation connection.
+  For route comparison, repeated-operation tuning or coordinate recovery, read
+  [interaction efficiency](references/interaction-efficiency.md).
 
 ## Treat edits as small transactions
 
@@ -60,6 +74,9 @@ An irreversible action still needs the authority required by the active provider
   updates or a failed locator, obtain fresh state rather than reusing old element indexes.
 - Group deterministic actions whose targets and intermediate behavior are already known.
   Keep observation points around branches, saves and uncertainty; do not use blind loops.
+- Keep screenshot coordinates tied to the current viewport and target. After a layout,
+  zoom, panel, window or display change, discard previous coordinates. Do not compensate
+  with guessed DPI multipliers or click from resized review images.
 - Return only the fields needed to decide the next action, with stable IDs and relevant
   units/status. Keep the underlying error/receipt when diagnosing; compact output must not
   turn missing content, a loading page or an error into success. AX labels, DOM tags and

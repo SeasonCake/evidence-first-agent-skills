@@ -1,6 +1,6 @@
 # Project origin
 
-These skills were distilled from recurring engineering lessons observed while building
+The original review skills were distilled from recurring engineering lessons observed while building
 and maintaining the private BidKing calculator and its public mathematical companion,
 [`bidking-inference`](https://github.com/SeasonCake/bidking-inference). They are generic
 rewrites, not exported private procedures.
@@ -19,3 +19,7 @@ production topology, raw incident logs, private paths, and proprietary assets. T
 published material contains reusable process ideas, synthetic examples, independently
 written instructions and the separately packaged Grok desktop integration. That runtime
 has its own source/patch notices and excludes private account and task data.
+
+`result-explainer` grew separately from iterative task explanation, self-review, game
+and media work. Its compiler provenance and local adaptations are recorded in its
+[attribution](skills/result-explainer/ATTRIBUTION.md).

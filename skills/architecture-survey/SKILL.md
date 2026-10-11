@@ -22,8 +22,10 @@ without turning the survey into implementation.
 ## Method
 
 1. Freeze repository identity, scope, exclusions, and current project stage.
-2. Inspect at most 30 days or 30 commits and 50 related paths unless evidence justifies a
-   smaller explicit expansion.
+2. Set a read budget from the named subsystem and question. If no better bound is known,
+   30 days or 30 commits and about 50 related paths are starting estimates, not universal
+   limits or required minimums. Narrow or expand within the selected scope using observed
+   size, timing and remaining uncertainty; state the bounds before broader reads.
 3. Trace candidates through callers, state/data flow, tests, and user-visible consumers.
 4. Apply the deletion test: a useful boundary concentrates complexity behind a smaller
    interface; deleting a shallow wrapper should not leave the same complexity scattered.
@@ -44,5 +46,5 @@ leverage, tests that become simpler, migration risk, confidence, and relation to
 decisions. End with one recommendation or `no action recommended`, plus the heavy and
 external stages not run. Implementation requires a separate authorized task.
 
-For a bounded known-good/known-fail shape, read
+When a concrete example would help frame a candidate or counterexample, read
 [the synthetic example](references/synthetic-example.md).

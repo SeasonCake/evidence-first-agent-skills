@@ -1,13 +1,14 @@
 # Evidence-first agent skills
 
-Turn engineering claims, consequential choices, browser edits and Grok delegation into clear next actions with seven focused Codex skills.
+Turn engineering claims, consequential choices, browser edits and complex results into clear next actions with eight focused Codex skills.
 Survey an architecture, verify a behavior, review a CLI contract, or test whether a
-fresh agent can run and recover a project. The workflows grew from building BidKing
+fresh agent can run and recover a project. The original review workflows grew from building BidKing
 and its mathematical companion, [`bidking-inference`](https://github.com/SeasonCake/bidking-inference),
 and include synthetic examples you can run and adapt.
 
 | Skill | Purpose | Invocation |
 | --- | --- | --- |
+| `result-explainer` | Turn complex results into local HTML: start with an overview, then explore topics and evidence. | Explicit or context-matched |
 | `browser-workflow` | Complete multi-step browser edits with persisted readback and recover without duplicate submissions. | Explicit or context-matched |
 | `grok-bridge` | Use an installed runtime for persistent Grok tasks, canonical context and finite completion return. | Explicit or context-matched |
 | `intent-checkpoint` | Resolve consequential scope choices with a short native question form, without approval loops. | Explicit or context-matched |
@@ -16,8 +17,33 @@ and include synthetic examples you can run and adapt.
 | `cli-contract-review` | Review non-interactive, fail-fast, idempotent CLI and receipt contracts. | Explicit |
 | `agent-compatibility` | Test whether a fresh agent can orient, run, verify, and recover from tracked repository truth. | Explicit |
 
-Every skill can be invoked by name. `browser-workflow`, `intent-checkpoint` and `grok-bridge` allow
+Every skill can be invoked by name. `result-explainer`, `browser-workflow`, `intent-checkpoint` and `grok-bridge` allow
 automatic matching; the original four review skills remain explicit-only.
+
+## Overview first, detail when needed
+
+`result-explainer` turns a Markdown draft into a local reading page. Start with the
+outcome and its important conditions; readers choose a topic and unfold its reasoning,
+diagrams and evidence. Comments and marked passages can be copied back into the chat.
+
+![A synthetic overview with four topics](docs/images/result-explainer-overview.jpg)
+
+The incremental workbench updates one stable block at a time during a task. A relation
+sketch can expose a missing condition or contradiction before delivery. Rendering is
+optional: a short answer or existing artifact remains appropriate for simple work.
+
+```text
+Use $result-explainer to explain the result as an overview with topics I can explore.
+Keep important qualifications visible and link the supporting evidence.
+```
+
+```powershell
+node skills/result-explainer/scripts/render.mjs result.md result.html --explore --editorial
+```
+
+Requires Node.js 20 or newer; the renderer is bundled, with no npm install. See the
+[skill](skills/result-explainer/SKILL.md), [runnable draft](skills/result-explainer/references/synthetic-example.md)
+and [validation scope](docs/RESULT_EXPLAINER_2026-10-10.md).
 
 ## Complete integrations
 
@@ -43,7 +69,8 @@ image wrapper is a separate local component, not installed by this package. Foll
 [demo-to-source guide](https://github.com/SeasonCake/bidking-inference/blob/main/docs/DEMO_GUIDE.md)
 for the public examples and component boundaries.
 
-The original six workflows remain instruction/verification skills. Integrations live under
+The six non-Grok workflows preceding `result-explainer` remain instruction/verification skills.
+`result-explainer` includes a local renderer. Service integrations live under
 `integrations/` so executable setup and runtime dependencies are not mislabeled as a simple Skill.
 
 ## Verify
@@ -51,6 +78,7 @@ The original six workflows remain instruction/verification skills. Integrations 
 ```powershell
 python scripts/verify.py
 node --test tests/browser-transaction.test.js
+node --test tests/result-explainer/*.test.cjs
 ```
 
 ## Install and invoke

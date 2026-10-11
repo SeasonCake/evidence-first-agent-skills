@@ -4,6 +4,18 @@ This project follows Semantic Versioning. Dates use `YYYY-MM-DD`.
 
 ## [Unreleased]
 
+- Add `result-explainer`: overview/topic/detail reading, incremental relationship notes,
+  stable feedback identity, readable local source links and optional editorial palette.
+- Pin the bundled answer-me-with-html renderer to 0.5.0, retaining complete MIT and
+  dependency notices; add executable positive/failure controls and visual validation.
+- Refresh browser guidance for current session ownership, advertised site tools,
+  semantic controls and viewport-aware recovery; keep references conditional.
+- Refine existing review and intent guidance to match the actual claim and scope,
+  avoiding irrelevant evidence requirements and repeated decisions for selected work.
+- Clarify Grok worker/parent reads and reuse of attached current instructions without
+  importing private media adapters or changing the public integration runtime.
+- Check nested skill scripts and renderer identity in the repository verifier.
+
 - Add parent-owned bounded waits and verified original Grok result readback, retaining
   complete JSON separately from compact notices and keeping legacy clipped data unknown.
 - Separate worker/parent context procedures and add an xAI custom-tool history patch

@@ -1,0 +1,18 @@
+/* Cream-paper editorial palette; switch to another upstream theme to leave it. */
+html[data-theme="paper"]{--bg:#f3ecd6;--paper:#fffaf0;--ink:#20241f;--ink-2:#585b4f;--ink-3:#6a6c60;--line:#c9c6b4;--line-2:#ded9c5;--fill:#eee8d4;--accent:#a84426;--accent-bg:#d6e85f;--radius:10px;--shadow:none}
+html[data-theme="paper"] body{font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif;line-height:1.85}
+html[data-theme="paper"] :is(.am-intro,.am-md,.am-callout){font-family:"Segoe UI","Microsoft YaHei",system-ui,sans-serif}
+html[data-theme="paper"] .am-head h1{font-family:inherit;font-size:36px;font-weight:750;letter-spacing:-.035em;max-width:24ch;line-height:1.22}
+html[data-theme="paper"] .am-doc{max-width:1120px;margin:auto;padding:38px 30px 64px}
+html[data-theme="paper"] .am-head{border-bottom:3px solid #e07148;padding-bottom:26px}
+html[data-theme="paper"] .am-intro{max-width:76ch;font-size:17px;line-height:1.85}
+html[data-theme="paper"] .am-sub{font-size:14px;letter-spacing:.06em;color:var(--ink-2)}
+html[data-theme="paper"] .readout-topic-id{background:#d6e85f;color:#20241f;border-radius:2px}
+html[data-theme="paper"] .readout-topic{border-radius:5px;box-shadow:3px 3px 0 rgb(32 36 31 / .07)}
+html[data-theme="paper"] .readout-topic:hover{box-shadow:3px 3px 0 rgb(32 36 31 / .16)}
+html[data-theme="paper"] .readout-topic-enter{color:var(--accent)}
+html[data-theme="paper"] .am-panel-head h2{font-family:inherit;font-size:23px;font-weight:700;line-height:1.5}
+html[data-theme="paper"] .am-panel-id{background:#d6e85f;color:#20241f}
+html[data-theme="paper"][data-mode="dark"]{--bg:#1d211c;--paper:#282d25;--ink:#f3ecd6;--ink-2:#d0ccb9;--ink-3:#b1b29f;--line:#505443;--line-2:#3c4235;--fill:#343a2e;--accent:#e9af80;--accent-bg:#424d28}
+@media(prefers-color-scheme:dark){html[data-theme="paper"][data-mode="auto"]{--bg:#1d211c;--paper:#282d25;--ink:#f3ecd6;--ink-2:#d0ccb9;--ink-3:#b1b29f;--line:#505443;--line-2:#3c4235;--fill:#343a2e;--accent:#e9af80;--accent-bg:#424d28}}
+@media(max-width:680px){html[data-theme="paper"] .am-doc{padding:25px 18px 40px}html[data-theme="paper"] .am-head h1{font-size:32px}html[data-theme="paper"] .am-intro{font-size:16px}}

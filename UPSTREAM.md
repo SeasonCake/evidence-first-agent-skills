@@ -55,3 +55,14 @@ The current host's exposed tools and instructions determine actual availability 
 
 The repository owner should recheck upstream notices at the pinned identities before
 publishing a release that changes the attributed material.
+
+## Result explainer
+
+Initial reading-workflow inspiration: [Karpathy](https://x.com/karpathy/status/2105819303471976479).
+The bundled renderer is answer-me-with-html 0.5.0 at commit
+`533c39fd47d814a6bee3d9c1df388345f4e4c858`, recorded license: MIT.
+The original compiler is unmodified; incremental workbench, stable topic navigation,
+source reading views and editorial styling are local adaptations. Full upstream and
+bundled dependency notices are retained in
+[`skills/result-explainer/scripts/vendor/`](skills/result-explainer/scripts/vendor/UPSTREAM.md).
+The upstream skill's always-on and controlled-writing instructions are not imported.

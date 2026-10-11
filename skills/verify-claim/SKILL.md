@@ -10,9 +10,11 @@ Verification proves or disproves one claim; it is not a progress recap.
 ## Workflow
 
 1. Restate the claim as condition, measured outcome, threshold, and evidence tier.
-2. Select a valid baseline/treatment or condition/falsifying-control comparison. Freeze
-   source or artifact identity, input population, checker, environment, public entrypoint,
-   process/window/session identity, warmup, units, timeout, and visible baseline.
+2. Select a valid baseline/treatment or condition/falsifying-control comparison. Record
+   the identities and conditions that can affect this claim: source/artifact and inputs
+   for static checks; runtime, entrypoint and process/session for execution; window and
+   visible baseline for UI; units, warmup and timing limits for performance. Keep the
+   comparison matched without demanding irrelevant fields for a simpler claim.
 3. Run the cheapest check that can falsify the claim. Preserve raw evidence or immutable
    identity before summarizing it.
 4. Use the same checker in both arms. Identical arms, universal zeroes, missing inputs,
@@ -51,5 +53,5 @@ Return the claim, verdict, comparison identities, matched metrics/artifacts, thr
 delta, confounds, and `not-run`. If only static inspection is authorized, label it clearly
 and keep the verdict `INCONCLUSIVE` unless the claim itself is static.
 
-For a matched installed-CLI example and verdict boundaries, read
+When an installed-CLI comparison or verdict boundary needs an example, read
 [the synthetic example](references/synthetic-example.md).

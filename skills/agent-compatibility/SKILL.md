@@ -18,8 +18,10 @@ small change without hidden private context or an unnecessarily heavy loop.
 
 ## Surfaces
 
-Inspect the following surfaces sequentially unless the user explicitly authorizes parallel
-work. Start from tracked files and bounded reads, not a recursive workspace search:
+Inspect the relevant surfaces below. Batch independent read-only checks when the host
+allows it; keep dependent setup, execution and recovery steps in order and preserve a
+single owner for any authorized writes. This does not authorize new agents or expand
+the review scope. Start from tracked files and bounded reads:
 
 1. Inventory: tracked content, ignored residue, and intended export are distinct.
 2. Orientation: README, license, contribution path, guidance, architecture, vocabulary,
@@ -49,5 +51,5 @@ Return `READY`, `READY WITH FRICTION`, or `NOT READY`, followed by at most six t
 Each fix includes evidence, affected workflow, smallest improvement, and verification.
 List all heavy or external stages not run; do not hide evidence behind a single score.
 
-For a fresh-clone and stale-job recovery example, read
+When a fresh-clone or stale-job recovery path needs an example, read
 [the synthetic example](references/synthetic-example.md).

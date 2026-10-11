@@ -1,11 +1,12 @@
 # Evidence-first agent skills
 
 把工程主张核实清楚，把关键选择交给用户，然后顺畅完成已选工作。
-这七个 Codex skill 来自 BidKing、LC2 与配套数学仓
+这八个 Codex skill 汇集工程、游戏和媒体任务中的实践；早期工作流来自 BidKing、LC2 与配套数学仓
 [`bidking-inference`](https://github.com/SeasonCake/bidking-inference) 的工程经验，可独立安装和修改。
 
 | 技能 | 用途 |
 | --- | --- |
+| `result-explainer` | 复杂结果先给总览，再按主题逐层展开推理、图解和证据；过程中可逐块记录与自审 |
 | `browser-workflow` | 完成多步骤浏览器编辑，回读已保存结果，异常恢复时避免重复提交 |
 | `grok-bridge` | 使用已安装运行时建立持久Grok任务、刷新规范并配置有限完成回传 |
 | `intent-checkpoint` | 用简短原生问答澄清真正影响范围的决定，已明确的小事不反复问 |
@@ -14,13 +15,31 @@
 | `cli-contract-review` | 检查非交互执行、真实读取上限、失败分类与恢复 |
 | `agent-compatibility` | 验证新代理能否从仓库说明和样例启动、检查并恢复工作 |
 
+## 先看全貌，再选择深入
+
+`result-explainer` 把 Markdown 草稿变成本地 HTML：首屏保留结论与关键条件，
+点击主题后再展开细节。可对主题评论、标记具体段落，并把反馈复制回聊天。
+
+![四个主题的合成总览示例](docs/images/result-explainer-overview.jpg)
+
+工作过程中可以按稳定 ID 更新一块关系笔记，帮助检查缺失条件或矛盾；需要给人看时再渲染。
+简单回复仍直接回答，不把每次收尾变成报告制作。可选“奶油纸面”样式，保留明暗切换。
+
+```powershell
+node skills/result-explainer/scripts/render.mjs result.md result.html --explore --editorial
+```
+
+需要 Node.js 20 或更新版，编译器已打包，无需 npm install。
+查看[技能](skills/result-explainer/SKILL.md)、[可运行草稿](skills/result-explainer/references/synthetic-example.md)
+与[验证范围](docs/RESULT_EXPLAINER_2026-10-10.md)。
+
 ## 完整集成与指令Skill分开
 
 [Grok ↔ Codex完整集成](integrations/grok-codex-bridge/README.md)放在`integrations/`，包含运行代码、
 配置/恢复流程、兼容补丁和测试；配套Skill放在`skills/grok-bridge/`指导调用。仅复制Skill不等于
 安装了provider或运行时。原生GPT保持独立路由，实验宿主范围与未测项在集成文档中明确。
 
-原六项仍是指令/验证工作流，不把新集成的安装依赖强加给它们。
+早期六项仍是指令/验证工作流；`result-explainer` 自带本地渲染器，各项依赖按用途分开。
 
 新增可选的[原生模型按钮接入](integrations/grok-codex-bridge/MODEL_PICKER.md)：在创建任务及空闲切换时，
 将 Grok 模型与对应提供方配对。包含 stdio 路由器和 Windows 启动入口源码；认证、工具和历史仍由
@@ -41,7 +60,7 @@
 ```
 
 宿主支持时优先使用原生问题卡，例如可用的 `request_user_input_async`；否则用简短文字。
-原四项保持显式调用，`intent-checkpoint`、`browser-workflow` 和 `grok-bridge` 允许按声明场景匹配。
+原四项保持显式调用，`result-explainer`、`intent-checkpoint`、`browser-workflow` 和 `grok-bridge` 允许按声明场景匹配。
 查看[技能正文](skills/intent-checkpoint/SKILL.md)与[十二个合成正反例](skills/intent-checkpoint/references/synthetic-example.md)，
 包括延迟答复、转述限制的来源，以及整体目标未完时怎样处理局部完成。
 
