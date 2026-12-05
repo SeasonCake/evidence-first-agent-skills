@@ -160,7 +160,7 @@ Upstream inspirations and adaptations are documented in `UPSTREAM.md` and in eac
 Copyright (c) 2026 SeasonCake. Released under the MIT License. Contributions use the
 Developer Certificate of Origin 1.1 (`git commit -s`); no CLA is required.
 
-For cross-model peer review, async handoffs, and rule-governance skills, see the companion repository [\multi-model-collab-skills\](https://github.com/SeasonCake/multi-model-collab-skills).
+For cross-model peer review, async handoffs, and rule-governance skills, see the companion repository [`multi-model-collab-skills`](https://github.com/SeasonCake/multi-model-collab-skills).
 
 See [project origin](PROJECT_ORIGIN.md) for the relationship and scope. If a workflow
 helps your project, a Star, reproducible Issue, or improvement PR is welcome.
